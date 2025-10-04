@@ -1,0 +1,36 @@
+using System;
+
+namespace JDH
+{
+    class Program
+    {
+        static void Main()
+        {
+            const int targetNumber = 5; // Число, с которым сравниваем
+            Console.Write("Введите число: ");
+
+            string input = Console.ReadLine();
+            bool isNumber = int.TryParse(input, out int numb);
+
+            if (!isNumber)
+            {
+                Console.WriteLine("Ошибка: введено не число!");
+                return; // Завершаем программу, если ввод неверный
+            }
+
+            // Сравниваем введенное число с targetNumber
+            if (numb == targetNumber)
+            {
+                Console.WriteLine("Число совпало");
+            }
+            else if (numb > targetNumber)
+            {
+                Console.WriteLine("Твое число больше моего");
+            }
+            else // numb < targetNumber
+            {
+                Console.WriteLine("Твое число меньше моего");
+            }
+        }
+    }
+}
